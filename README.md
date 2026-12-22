@@ -1,8 +1,14 @@
 # Nepal Earthquake Damage Classification and Data Analysis
 
+[![CI](https://github.com/xrasana-lang/Predicting_Earthquake_Damage_Classification_Models/actions/workflows/ci.yml/badge.svg)](https://github.com/xrasana-lang/Predicting_Earthquake_Damage_Classification_Models/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-research-lightgrey)](docs/model-card.md)
+
 A reproducible SQL and Python project that joins Nepal Earthquake Damage Assessment data, builds a severe-damage classification target, compares baseline and machine-learning models, and investigates geographic and demographic patterns responsibly.
 
 The analysis focuses on buildings in Gorkha district, the earthquake epicentre. It combines DuckDB, relational joins, reusable data preparation, scikit-learn pipelines, model evaluation, and documented limitations.
+
+**Portfolio highlights:** installable Python package, reproducible CLI, automated tests, CI, responsible-use model card, data dictionary, and an interactive Streamlit dashboard with an explicit synthetic demo mode.
 
 ## Why this project matters
 
@@ -119,8 +125,12 @@ This project demonstrates practical foundations for Data Engineering, Analytics 
 │       ├── modeling.py          # leakage-resistant ML pipeline
 │       └── cli.py               # executable training entry point
 ├── tests/                       # synthetic-fixture unit/integration tests
+├── dashboard.py                 # Streamlit presentation layer
+├── Makefile                     # common developer commands
 ├── .github/workflows/ci.yml     # uv + Ruff + pytest CI
 ├── docs/engineering.md         # system boundary and responsible-use notes
+├── docs/model-card.md           # intended use and governance
+├── docs/data-dictionary.md      # source fields and join contract
 ├── .python-version
 ├── pyproject.toml
 ├── uv.lock
@@ -163,6 +173,15 @@ The source data is not included. To reproduce the work with authorised course da
    # use --district-id 0 for all districts
    ```
 
+8. Launch the portfolio dashboard:
+
+   ```bash
+   uv sync --extra dashboard
+   uv run streamlit run dashboard.py
+   ```
+
+   If the private survey CSVs are not present, the dashboard automatically uses a clearly labelled synthetic demo dataset so the interface can still be reviewed safely.
+
 7. Open the notebooks in order with the project environment selected as the Jupyter kernel:
 
    ```text
@@ -173,6 +192,8 @@ The source data is not included. To reproduce the work with authorised course da
    ```
 
 The project is packaged for Python 3.12+ and is tested in CI with `pytest` and `ruff`. The notebooks remain useful for exploratory analysis, while the package and CLI provide the reproducible engineering path.
+
+For implementation context, see the [engineering notes](docs/engineering.md), [model card](docs/model-card.md), and [data dictionary](docs/data-dictionary.md).
 
 ## Limitations and next steps
 

@@ -14,8 +14,11 @@ Usage:
     df_gorkha = wrangle_nepal_data("./data", district_id=4)
 """
 
-import duckdb
+from pathlib import Path
+
 import pandas as pd
+
+from nepal_earthquake.data import load_building_dataset
 
 
 def wrangle_nepal_data(csv_path: str = "./data", district_id: int | None = None) -> pd.DataFrame:
@@ -40,41 +43,4 @@ def wrangle_nepal_data(csv_path: str = "./data", district_id: int | None = None)
         Indexed by building_id, with 6 pre-earthquake features,
         district_id, and binary target `severe_damage`.
     """
-    structure_path = f"{csv_path}/building_structure.csv"
-    damage_path = f"{csv_path}/building_damage.csv"
-    id_map_path = f"{csv_path}/id_map.csv"
-
-    where_clause = "WHERE b.damage_grade IS NOT NULL"
-    if district_id is not None:
-        where_clause += f" AND i.district_id = {district_id}"
-
-    query = f"""
-        SELECT DISTINCT
-            s.building_id,
-            i.district_id,
-            s.age_building,
-            s.plinth_area_sq_ft,
-            s.height_ft_pre_eq,
-            s.foundation_type,
-            s.ground_floor_type,
-            b.damage_grade
-        FROM read_csv_auto('{structure_path}') s
-        JOIN read_csv_auto('{damage_path}') b ON s.building_id = b.building_id
-        JOIN read_csv_auto('{id_map_path}') i ON s.building_id = i.building_id
-        {where_clause}
-    """
-
-    return (
-        duckdb.sql(query)
-        .df()
-        .set_index("building_id")
-        .assign(
-            severe_damage=lambda x: (
-                x["damage_grade"]
-                .str.contains("Grade 4|Grade 5")
-                .fillna(False)
-                .astype(int)
-            )
-        )
-        .drop(columns=["damage_grade"])
-    )
+    return load_building_dataset(Path(csv_path), district_id=district_id)

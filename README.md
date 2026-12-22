@@ -102,7 +102,7 @@ This project demonstrates practical foundations for Data Engineering, Analytics 
 - Interpreting feature importance and geographic effects cautiously
 - Reporting tool benchmarks and model limitations honestly
 
-## Repository structure
+## Engineering project structure
 
 ```text
 .
@@ -112,8 +112,15 @@ This project demonstrates practical foundations for Data Engineering, Analytics 
 │   ├── 4.3_decision_trees.ipynb
 │   └── 4.4_demographics_equity.ipynb
 ├── src/
-│   ├── __init__.py
-│   └── duckdb_wrangle.py       # wrangle_nepal_data() pipeline
+│   ├── duckdb_wrangle.py       # backwards-compatible notebook import
+│   └── nepal_earthquake/
+│       ├── config.py            # typed input-path configuration
+│       ├── data.py              # DuckDB joins and data-quality checks
+│       ├── modeling.py          # leakage-resistant ML pipeline
+│       └── cli.py               # executable training entry point
+├── tests/                       # synthetic-fixture unit/integration tests
+├── .github/workflows/ci.yml     # uv + Ruff + pytest CI
+├── docs/engineering.md         # system boundary and responsible-use notes
 ├── .python-version
 ├── pyproject.toml
 ├── uv.lock
@@ -136,13 +143,27 @@ The source data is not included. To reproduce the work with authorised course da
    data/id_map.csv
    ```
 
-4. Create the environment:
+4. Create the environment and install developer tooling:
 
    ```bash
-   uv sync
+   uv sync --dev
    ```
 
-5. Open the notebooks in order with the project environment selected as the Jupyter kernel:
+5. Run the automated checks:
+
+   ```bash
+   uv run pytest -q
+   uv run ruff check src tests
+   ```
+
+6. Run the engineered pipeline and write JSON metrics:
+
+   ```bash
+   uv run nepal-earthquake --data-dir data --district-id 4
+   # use --district-id 0 for all districts
+   ```
+
+7. Open the notebooks in order with the project environment selected as the Jupyter kernel:
 
    ```text
    notebooks/4.1_databases_sqlite_duckdb.ipynb
@@ -151,7 +172,7 @@ The source data is not included. To reproduce the work with authorised course da
    notebooks/4.4_demographics_equity.ipynb
    ```
 
-The project was tested with Python 3.14.2, pandas 3.1.0, NumPy 2.5.4, DuckDB 2.0.0, and scikit-learn.
+The project is packaged for Python 3.12+ and is tested in CI with `pytest` and `ruff`. The notebooks remain useful for exploratory analysis, while the package and CLI provide the reproducible engineering path.
 
 ## Limitations and next steps
 

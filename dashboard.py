@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from nepal_earthquake.data import load_building_dataset, validate_model_table
-from nepal_earthquake.modeling import train_and_evaluate
+from nepal_earthquake.modeling import compare_models, train_and_evaluate
 
 st.set_page_config(page_title="Nepal Earthquake Damage Analysis", page_icon="🏔️", layout="wide")
 
@@ -69,6 +69,7 @@ if is_demo:
 
 quality = validate_model_table(frame)
 _, metrics = train_and_evaluate(frame)
+comparison = pd.DataFrame([item.as_dict() for item in compare_models(frame)]).set_index("model")
 
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Buildings analysed", f"{quality['rows']:,}")
@@ -91,9 +92,7 @@ with right:
     st.bar_chart(by_foundation)
 
 st.subheader("Model evaluation")
-metric_frame = pd.DataFrame([metrics.as_dict()]).set_index("model")[
-    ["accuracy", "precision", "recall", "auc"]
-]
+metric_frame = comparison[["accuracy", "precision", "recall", "auc"]]
 st.dataframe(metric_frame.style.format("{:.3f}"), use_container_width=True)
 st.caption(
     "The baseline model is intentionally simple: one class-weighted "
@@ -103,3 +102,10 @@ st.caption(
 with st.expander("Data-quality summary"):
     st.json(quality)
     st.dataframe(frame.head(20), use_container_width=True)
+
+with st.expander("Validation notes"):
+    st.markdown(
+        "The displayed comparison uses one fixed stratified holdout. "
+        "For operational use, evaluate with municipality-aware group splits so nearby buildings "
+        "do not appear in both training and test data."
+    )

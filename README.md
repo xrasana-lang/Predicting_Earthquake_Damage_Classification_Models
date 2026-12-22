@@ -10,6 +10,10 @@ The analysis focuses on buildings in Gorkha district, the earthquake epicentre. 
 
 **Portfolio highlights:** installable Python package, reproducible CLI, automated tests, CI, responsible-use model card, data dictionary, and an interactive Streamlit dashboard with an explicit synthetic demo mode.
 
+![Documented model accuracy comparison](docs/assets/model-comparison.svg)
+
+Read the [shareable HTML analysis report](reports/analysis_report.html) for the project story, architecture, documented results, and responsible-use boundaries.
+
 ## Why this project matters
 
 The technical question is whether building characteristics and related household data can help identify severe structural damage. The broader analytical question is how to interpret the results without confusing geographic association with causal demographic effects.
@@ -122,11 +126,14 @@ This project demonstrates practical foundations for Data Engineering, Analytics 
 │   └── nepal_earthquake/
 │       ├── config.py            # typed input-path configuration
 │       ├── data.py              # DuckDB joins and data-quality checks
-│       ├── modeling.py          # leakage-resistant ML pipeline
-│       └── cli.py               # executable training entry point
+│       ├── modeling.py          # comparison and group-aware validation
+│       ├── cli.py               # executable training entry point
+│       └── predict.py           # new-record scoring command
 ├── tests/                       # synthetic-fixture unit/integration tests
 ├── dashboard.py                 # Streamlit presentation layer
 ├── Makefile                     # common developer commands
+├── reports/analysis_report.html # shareable analysis report
+├── docs/assets/                 # README-ready portfolio charts
 ├── .github/workflows/ci.yml     # uv + Ruff + pytest CI
 ├── docs/engineering.md         # system boundary and responsible-use notes
 ├── docs/model-card.md           # intended use and governance
@@ -162,8 +169,8 @@ The source data is not included. To reproduce the work with authorised course da
 5. Run the automated checks:
 
    ```bash
-   uv run pytest -q
-   uv run ruff check src tests
+   uv run pytest -q --cov=src/nepal_earthquake --cov-report=term-missing
+   uv run ruff check dashboard.py src tests
    ```
 
 6. Run the engineered pipeline and write JSON metrics:
@@ -173,7 +180,7 @@ The source data is not included. To reproduce the work with authorised course da
    # use --district-id 0 for all districts
    ```
 
-8. Launch the portfolio dashboard:
+7. Launch the portfolio dashboard:
 
    ```bash
    uv sync --extra dashboard
@@ -182,7 +189,24 @@ The source data is not included. To reproduce the work with authorised course da
 
    If the private survey CSVs are not present, the dashboard automatically uses a clearly labelled synthetic demo dataset so the interface can still be reviewed safely.
 
-7. Open the notebooks in order with the project environment selected as the Jupyter kernel:
+8. Compare candidate models in one reproducible holdout. The JSON artifact contains logistic regression, decision tree, and random forest metrics:
+
+   ```bash
+   uv run nepal-earthquake --data-dir data --district-id 4
+   ```
+
+9. Score new building records after training on the authorised survey data:
+
+   ```bash
+   uv run nepal-earthquake-predict \
+     --data-dir data \
+     --input new_buildings.csv \
+     --output reports/predictions.csv
+   ```
+
+   The input CSV must contain the feature columns documented in the [data dictionary](docs/data-dictionary.md). Predictions include a severe-damage probability and a thresholded class.
+
+10. Open the notebooks in order with the project environment selected as the Jupyter kernel:
 
    ```text
    notebooks/4.1_databases_sqlite_duckdb.ipynb
@@ -199,4 +223,4 @@ For implementation context, see the [engineering notes](docs/engineering.md), [m
 
 This is a retrospective analysis of the 2015 earthquake, not a production early-warning or future-earthquake prediction system. `vdcmun_id` was treated as numeric in one analysis even though it represents a categorical municipality; one-hot encoding would be more principled. Household size may also reflect post-event conditions because the survey was conducted after the earthquake.
 
-Future improvements could include group-aware validation by municipality, categorical treatment of geographic identifiers, calibrated probabilities, class-weighted models, stronger external validation, automated data-quality tests, and a documented model card for responsible use.
+Future improvements include calibrated probabilities, stronger external validation across earthquake events, and a policy-backed human review process for any operational use.

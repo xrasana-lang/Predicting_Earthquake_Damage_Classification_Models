@@ -4,7 +4,7 @@ install:
 	uv sync --dev
 
 test:
-	uv run pytest -q
+	uv run pytest -q --cov=src/nepal_earthquake --cov-report=term-missing
 
 lint:
 	uv run ruff check src tests

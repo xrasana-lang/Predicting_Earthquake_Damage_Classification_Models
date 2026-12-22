@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
     "ruff>=0.8.0",
 ]
 dashboard = [
@@ -28,11 +29,13 @@ dashboard = [
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
     "ruff>=0.8.0",
 ]
 
 [project.scripts]
 nepal-earthquake = "nepal_earthquake.cli:main"
+nepal-earthquake-predict = "nepal_earthquake.predict:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

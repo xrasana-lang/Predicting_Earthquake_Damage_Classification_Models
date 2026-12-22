@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from .data import load_building_dataset, validate_model_table
-from .modeling import train_and_evaluate
+from .modeling import compare_models, train_and_evaluate
 
 
 def main() -> int:
@@ -25,7 +25,12 @@ def main() -> int:
     frame = load_building_dataset(args.data_dir, district_id=district_id)
     quality = validate_model_table(frame)
     _, evaluation = train_and_evaluate(frame)
-    payload = {"data_quality": quality, "evaluation": evaluation.as_dict()}
+    comparison = [item.as_dict() for item in compare_models(frame)]
+    payload = {
+        "data_quality": quality,
+        "evaluation": evaluation.as_dict(),
+        "model_comparison": comparison,
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))

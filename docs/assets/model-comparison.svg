@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Documented model accuracy comparison</title>
+<desc id="desc">Logistic regression accuracy 70.09 percent and decision tree accuracy 70.41 percent, compared with their baselines.</desc>
+<rect width="900" height="430" fill="#f8fafc"/>
+<text x="60" y="48" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Documented test accuracy</text>
+<text x="60" y="76" font-family="Arial, sans-serif" font-size="15" fill="#475569">Gorkha subset · severe damage = Grades 4–5</text>
+<line x1="100" y1="350" x2="820" y2="350" stroke="#94a3b8"/><line x1="100" y1="110" x2="100" y2="350" stroke="#94a3b8"/>
+<g font-family="Arial, sans-serif" font-size="13" fill="#64748b"><text x="68" y="355">0%</text><text x="60" y="295">25%</text><text x="60" y="235">50%</text><text x="60" y="175">75%</text><text x="52" y="115">100%</text></g>
+<g stroke="#e2e8f0" stroke-dasharray="4 4"><line x1="100" y1="290" x2="820" y2="290"/><line x1="100" y1="230" x2="820" y2="230"/><line x1="100" y1="170" x2="820" y2="170"/><line x1="100" y1="110" x2="820" y2="110"/></g>
+<rect x="190" y="181.78" width="110" height="168.22" rx="8" fill="#2563eb"/><rect x="330" y="195.44" width="110" height="154.56" rx="8" fill="#93c5fd"/>
+<rect x="530" y="181.02" width="110" height="168.98" rx="8" fill="#0f766e"/><rect x="670" y="195.42" width="110" height="154.58" rx="8" fill="#99f6e4"/>
+<g font-family="Arial, sans-serif" text-anchor="middle"><g font-size="18" font-weight="700" fill="#0f172a"><text x="245" y="166">70.09%</text><text x="385" y="180">64.40%</text><text x="585" y="165">70.41%</text><text x="725" y="180">64.41%</text></g><g font-size="14" fill="#334155"><text x="245" y="380">Logistic</text><text x="385" y="380">Baseline</text><text x="585" y="380">Tree</text><text x="725" y="380">Baseline</text></g></g>
+<rect x="60" y="400" width="14" height="14" rx="3" fill="#2563eb"/><text x="82" y="412" font-family="Arial, sans-serif" font-size="13" fill="#475569">Model</text><rect x="142" y="400" width="14" height="14" rx="3" fill="#99f6e4"/><text x="164" y="412" font-family="Arial, sans-serif" font-size="13" fill="#475569">Baseline</text>
+</svg>
